@@ -49,6 +49,34 @@ A hands-on course where you collaborate with Claude Code to build a full-feature
 4. Run `claude` in the terminal
 5. Use the `/onboard` command to get started
 
+## Module 1 — Local dev workflow
+
+After scaffolding (see `.agent/plans/1.module-1-kickoff.md`):
+
+1. **Provision services**
+   - Create a Supabase **cloud** project at supabase.com.
+   - In the SQL editor, run `supabase/migrations/0001_threads_messages.sql`.
+   - In **Authentication → URL Configuration**, allowlist `http://localhost:5173` and `http://localhost:5173/auth/callback`.
+   - Copy `.env.example` → `.env` and fill `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, and the `VITE_*` mirrors.
+
+2. **Backend**
+   ```bash
+   cd backend
+   python -m venv venv && source venv/bin/activate
+   pip install -r requirements.txt
+   python scripts/bootstrap_openai.py        # prints OPENAI_VECTOR_STORE_ID — paste into .env
+   uvicorn app.main:app --reload             # :8000
+   ```
+
+3. **Frontend**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev                                # :5173
+   ```
+
+4. Upload one or two PDFs to the OpenAI vector store via the OpenAI dashboard, then sign in via magic link and chat.
+
 ## Docs
 
 - [PRD.md](./PRD.md) — What to build (the 8 modules in detail)
